@@ -1,0 +1,81 @@
+@use '../../../../styles/mixins/fonts' as fonts;
+
+.caseItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-card);
+  width: 129px;
+  height: 100%;
+  min-height: 140px;
+  border-radius: 16px;
+  padding: 8px 10px 20px;
+  border: 1px solid transparent;
+  gap: 8px;
+  position: relative;
+
+  &Image {
+    object-fit: contain;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(
+        to top,
+        var(--rarity-color, rgba(80, 83, 87, 0.2)),
+        rgba(80, 83, 87, 0.2)
+      )
+      border-box;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--rarity-color, var(--color-green-success));
+  }
+
+  &Title {
+    @include fonts.small-text(10px);
+  }
+
+  &.large {
+    width: 220px;
+    height: 230px;
+    padding: 16px 20px 30px;
+    border-radius: 24px;
+    gap: 16px;
+
+    .caseItemTitle {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    &::after {
+      inset: -2px;
+      border-radius: 24px;
+      padding: 2px;
+    }
+
+    &::before {
+      width: 10px;
+      height: 10px;
+      bottom: 12px;
+      left: 14px;
+    }
+  }
+}

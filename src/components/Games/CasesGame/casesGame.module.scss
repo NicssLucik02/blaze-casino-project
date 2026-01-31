@@ -1,0 +1,28 @@
+@import '../../../styles/mixins/mixins';
+@import '../../../styles/mixins/media';
+
+.casesGame {
+  margin-top: 102px;
+  width: 100%;
+  min-height: 100vh;
+
+  @include tablet {
+    margin-top: 64px;
+  }
+
+  @include mobile-large {
+    margin-top: 24px;
+  }
+
+  &Container {
+    @include inline-padding;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+}

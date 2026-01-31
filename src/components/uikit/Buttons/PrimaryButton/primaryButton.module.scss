@@ -1,4 +1,4 @@
-@import '../../../../styles//mixins/mixins';
+@use '../../../../styles/mixins/mixins' as mixins;
 
 .primaryButton {
   height: 46px;
@@ -12,9 +12,10 @@
   justify-content: center;
   position: relative;
   transition: all 0.5s ease;
+  max-width: 500px;
 
   &:hover {
-    @include shadow-blur(var(--primary-button-hover), 18px);
+    @include mixins.shadow-blur(var(--primary-button-hover), 18px);
   }
 
   &:active {

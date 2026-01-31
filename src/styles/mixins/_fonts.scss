@@ -1,4 +1,4 @@
-@import './media.scss';
+@use './media.scss' as media;
 
 @mixin h1-satoshi($fs: 32px) {
   font-size: $fs;
@@ -6,7 +6,7 @@
   line-height: 130%;
   font-family: var(--font-satoshi), sans-serif;
 
-  @include mobile-large {
+  @include media.mobile-large {
     font-size: 24px;
   }
 }
@@ -17,7 +17,7 @@
   line-height: 120%;
   font-family: var(--font-inter), sans-serif;
 
-  @include mobile-large {
+  @include media.mobile-large {
     font-size: 16px;
   }
 }
@@ -29,15 +29,15 @@
   font-family: var(--font-inter), sans-serif;
 }
 
-@mixin secondary-text {
-  font-size: 14px;
+@mixin secondary-text($fs: 14px) {
+  font-size: $fs;
   font-weight: 500;
   line-height: 140%;
   font-family: var(--font-inter), sans-serif;
 }
 
-@mixin small-text {
-  font-size: 12px;
+@mixin small-text($fs: 12px) {
+  font-size: $fs;
   font-weight: 400;
   line-height: 120%;
   font-family: var(--font-inter), sans-serif;

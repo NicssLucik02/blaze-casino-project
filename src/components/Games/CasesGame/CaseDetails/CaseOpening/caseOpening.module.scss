@@ -1,0 +1,188 @@
+@import '../../../../../styles/mixins/mixins';
+@import '../../../../../styles/mixins/fonts';
+@import '../../../../../styles/mixins/media';
+
+.caseOpening {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rouletteContainer {
+  position: relative;
+  width: 60%;
+  max-width: 1200px;
+  height: 220px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  @include tablet {
+    width: 90%;
+  }
+}
+
+.rouletteWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+.roulette {
+  display: flex;
+  gap: 10px;
+  transform: translateX(50%);
+  will-change: transform;
+  height: 100%;
+}
+
+.rouletteItemWrapper {
+  flex-shrink: 0;
+  width: 150px;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.centerLine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--gradient-accent));
+  z-index: 10;
+  box-shadow: 0 0 20px var(--color-gold) 0 0 40px var(--secondary-button-hover);
+  animation: pulse 2s ease-in-out infinite;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+  }
+
+  &::before {
+    top: -10px;
+    border-top: 15px solid var(--color-gold);
+    filter: drop-shadow(0 0 8px var(--color-gold));
+  }
+
+  &::after {
+    bottom: -10px;
+    border-bottom: 15px solid var(--color-gold);
+    filter: drop-shadow(0 0 8px var(--color-gold));
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 0 20px rgba(255, 68, 68, 0.8),
+      0 0 40px rgba(255, 68, 68, 0.4);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow:
+      0 0 30px rgba(255, 68, 68, 1),
+      0 0 60px rgba(255, 68, 68, 0.6);
+  }
+}
+
+.gradientLeft,
+.gradientRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 200px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gradientLeft {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.6) 50%,
+    transparent 100%
+  );
+}
+
+.gradientRight {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.6) 50%,
+    transparent 100%
+  );
+}
+
+.skipAnimationButton {
+  padding: 10px 20px;
+  border: 1px solid var(--color-grey);
+  border-radius: 10px;
+  margin-top: 16px;
+  font-family: 'Cera Pro', sans-serif;
+  background: rgba(255, 255, 255, 0);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  @include secondary-text;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.caseImage {
+  width: 320px;
+  height: auto;
+  filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.6));
+  animation: float 3s ease-in-out infinite;
+  margin-top: 26px;
+
+  @include mobile-large {
+    width: 240px;
+  }
+
+  @include mobile {
+    width: 200px;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}

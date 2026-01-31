@@ -26,8 +26,7 @@ export const useMessageInput = (): UseMessageInputReturn => {
     try {
       sendMessage(inputMessage);
       setInputMessage('');
-    } catch (error) {
-      console.error('Failed to send message:', error);
+    } catch {
     } finally {
       setIsSending(false);
     }
