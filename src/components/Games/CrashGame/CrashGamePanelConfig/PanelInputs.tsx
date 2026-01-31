@@ -71,10 +71,15 @@ export const PanelInputs = React.memo(() => {
 
   const handleBlurCashout = useCallback(() => {
     const num = parseFloat(autoCashoutDisplay);
-    if (!isNaN(num) && num > 0) {
-      setAutoCashoutDisplay(num.toFixed(2));
+    if (!isNaN(num)) {
+      if (num < 1.1) {
+        setAutoCashoutDisplay('1.10');
+        setAutoCashoutValue(1.1);
+      } else {
+        setAutoCashoutDisplay(num.toFixed(2));
+      }
     }
-  }, [autoCashoutDisplay, setAutoCashoutDisplay]);
+  }, [autoCashoutDisplay, setAutoCashoutDisplay, setAutoCashoutValue]);
 
   const betButtons = useMemo(
     () => (

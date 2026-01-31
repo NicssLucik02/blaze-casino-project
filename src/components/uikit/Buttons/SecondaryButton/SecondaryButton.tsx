@@ -9,11 +9,11 @@ type SecondaryButtonProps = {
   icon?: React.ReactNode;
   widthSize?: string;
   handler: (
-    event: React.MouseEvent<HTMLButtonElement>,
+    event?: React.MouseEvent<HTMLButtonElement>,
     amount?: number
   ) => void;
   disabled?: boolean;
-  disp: 'flex' | 'position';
+  disp?: 'flex' | 'position';
 };
 
 export const SecondaryButton: React.FC<SecondaryButtonProps> = ({

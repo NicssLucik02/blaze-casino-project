@@ -4,7 +4,7 @@
 
 .gameHistory {
   width: 100%;
-  height: 290px;
+  height: 100%;
   @include mixins.inline-padding;
   margin-top: 40px;
 
@@ -95,4 +95,41 @@
   align-items: center;
   height: 290px;
   width: 100%;
+}
+
+.item-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-image {
+  object-fit: contain;
+}
+
+.highlightRarity {
+  font-weight: 500;
+}
+
+.highlightProfit {
+  font-weight: 500;
+}
+
+.rarity-common {
+  color: #b0b0b0;
+}
+.rarity-uncommon {
+  color: #4b69ff;
+}
+.rarity-rare {
+  color: #8847ff;
+}
+.rarity-epic {
+  color: #d32ce6;
+}
+.rarity-legendary {
+  color: #eb4b4b;
+}
+.rarity-gold {
+  color: #ffd700;
 }

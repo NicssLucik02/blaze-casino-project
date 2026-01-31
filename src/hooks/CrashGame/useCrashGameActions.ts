@@ -1,4 +1,4 @@
-import { crashApiService } from '@/services/crash-api.service';
+import { crashApiService } from '@/services/crash/crash-api.service';
 import { socketService } from '@/services/socket.service';
 import { tokenStorage } from '@/services/token.service';
 import { useCrashStore } from '@/store/useCrashStore';
@@ -12,11 +12,18 @@ export function useCrashActions() {
   const gameState = useCrashStore(state => state.gameState);
   const setGameState = useCrashStore(state => state.setGameState);
   const setLastCashout = useCrashStore(state => state.setLastCashout);
+  const setCurrentBetAutoCashout = useCrashStore(
+    state => state.setCurrentBetAutoCashout
+  );
   const { data: user } = useCurrentUser();
   const showToast = useToastStore(state => state.showToast);
 
   const handlePlaceBet = useCallback(
     async (betAmount: number, autoCashoutValue?: number) => {
+      if (autoCashoutValue !== undefined && autoCashoutValue < 1.1) {
+        autoCashoutValue = 1.1;
+      }
+
       if (user && user.balance < betAmount) {
         showToast('Insufficient balance');
         return;
@@ -31,6 +38,9 @@ export function useCrashActions() {
         onSuccess: async () => {
           try {
             const token = tokenStorage.getAccessToken();
+            if (betData.autoCashout) {
+              setCurrentBetAutoCashout(true);
+            }
             await new Promise(resolve => setTimeout(resolve, 1000));
 
             const updatedState = await crashApiService.getCurrentGame(token);
@@ -42,17 +52,14 @@ export function useCrashActions() {
             }
 
             setGameState(updatedState);
-          } catch (error) {
-            console.error('❌ Failed to update state:', error);
-          }
+          } catch {}
         },
         onError: error => {
-          console.error('❌ Bet error:', error);
           showToast(error.message);
         },
       });
     },
-    [crash, setGameState, user, showToast]
+    [crash, setGameState, user, showToast, setCurrentBetAutoCashout]
   );
 
   const handleCashout = useCallback(() => {
@@ -71,6 +78,7 @@ export function useCrashActions() {
             amount: cashoutAmount,
             winAmount: data.winAmount,
           });
+          setCurrentBetAutoCashout(false);
 
           setGameState(prev => {
             if (!prev) return prev;
@@ -80,12 +88,16 @@ export function useCrashActions() {
             };
           });
         },
-        onError: error => {
-          console.error('❌ Cashout error:', error);
-        },
+        onError: () => {},
       }
     );
-  }, [gameState, crash, setGameState, setLastCashout]);
+  }, [
+    gameState,
+    crash,
+    setGameState,
+    setLastCashout,
+    setCurrentBetAutoCashout,
+  ]);
 
   const canPlaceBet =
     !crash.isPlacingBet &&

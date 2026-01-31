@@ -2,9 +2,9 @@ import { QueryClient } from '@tanstack/react-query';
 import { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import { LoginRequestData, RegisterRequestData } from '@/types/auth';
 import { tokenStorage } from '@/services/token.service';
-import { authApi } from '@/services/auth.api';
+import { authApi } from '@/services/auth/auth.api';
 import { ROUTES, QUERY_KEYS, LOGGER_CONFIG } from '@/config/constants';
-import { socketService } from './socket.service';
+import { socketService } from '../socket.service';
 import { UI_MESSAGES } from '@/config/uiMessages';
 
 type AuthSuccessResponse = {
@@ -38,9 +38,8 @@ class AuthFlowService {
     router.push(ROUTES.LOGIN);
   }
 
-  handleAuthError(error: Error, operation: string): void {
+  handleAuthError(_error: Error, _operation: string): void {
     if (LOGGER_CONFIG.ENABLED) {
-      console.error(`${operation} error:`, error);
     }
   }
 

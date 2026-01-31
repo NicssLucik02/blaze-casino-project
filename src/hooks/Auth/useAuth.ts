@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { LoginRequestData, RegisterRequestData } from '@/types/auth';
 import { tokenStorage } from '@/services/token.service';
-import { authFlowService } from '@/services/auth-flow.service';
+import { authFlowService } from '@/services/auth/auth-flow.service';
 
 export const useLogin = () => {
   const router = useRouter();

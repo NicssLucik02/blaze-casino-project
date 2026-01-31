@@ -3,8 +3,9 @@ import { useCrashWebSocket } from '@/hooks/CrashGame/useCrashWebSocket';
 import styles from './crashGame.module.scss';
 import { PanelConfig } from './CrashGamePanelConfig/PanelConfig';
 import { CrashGameboard } from './GameBoard/CrashGameBoard';
-import { GameHistoryWrapper } from './GameHistoryWrapper';
+import { GameHistoryWrapper } from '../GameHistoryWrapper';
 import { Toast } from '@/components/uikit/Toast/Toast';
+import { GamesTypes } from '@/types/enums';
 
 export const CrashGame = () => {
   const { isConnected } = useCrashWebSocket();
@@ -27,7 +28,7 @@ export const CrashGame = () => {
         </div>
         <PanelConfig />
       </div>
-      <GameHistoryWrapper />
+      <GameHistoryWrapper gameType={GamesTypes.CRASH} />
     </section>
   );
 };

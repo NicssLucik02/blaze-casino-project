@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { socketService } from '@/services/socket.service';
 import { tokenStorage } from '@/services/token.service';
-import { authFlowService } from '@/services/auth-flow.service';
+import { authFlowService } from '@/services/auth/auth-flow.service';
 import {
   ChatMessage,
   ChatRoom,

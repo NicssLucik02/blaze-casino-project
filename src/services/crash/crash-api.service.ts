@@ -8,7 +8,7 @@ import type {
   CrashBetHistoryResponse,
   HistoryQueryParams,
 } from '@/types/crashTypes';
-import { apiService } from './api.service';
+import { apiService } from '../api.service';
 
 class CrashApiService {
   private readonly basePath = '/crash';

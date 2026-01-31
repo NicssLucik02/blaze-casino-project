@@ -9,6 +9,9 @@ import { useCrashActions } from '@/hooks/CrashGame/useCrashGameActions';
 
 export const PanelButtons = React.memo(() => {
   const hasBet = useCrashStore(state => !!state.gameState?.myBet?.betId);
+  const currentBetAutoCashout = useCrashStore(
+    state => state.currentBetAutoCashout
+  );
 
   const { handlePlaceBet, handleCashout } = useCrashActions();
 
@@ -32,6 +35,7 @@ export const PanelButtons = React.memo(() => {
         icon={<WalletIcon />}
         handler={handleCashout}
         disp="position"
+        disabled={currentBetAutoCashout}
       />
     </div>
   );

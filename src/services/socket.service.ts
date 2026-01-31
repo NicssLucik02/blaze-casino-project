@@ -43,23 +43,17 @@ class SocketService {
       this.reconnectAttempts = 0;
     });
 
-    this.socket.on('disconnect', reason => {
-      console.warn('❌ Socket disconnected:', reason);
-    });
+    this.socket.on('disconnect', () => {});
 
-    this.socket.on('connect_error', error => {
-      console.error('❌ Socket connection error:', error);
+    this.socket.on('connect_error', () => {
       this.reconnectAttempts++;
 
       if (this.reconnectAttempts >= this.maxReconnectAttempts) {
-        console.error('❌ Max reconnection attempts reached');
         this.disconnect();
       }
     });
 
-    this.socket.on('chat:error', (error: ChatError) => {
-      console.error('❌ Chat error:', error.message);
-    });
+    this.socket.on('chat:error', () => {});
   }
 
   onRoomsList(callback: (rooms: ChatRoom[]) => void): void {
@@ -103,17 +97,11 @@ class SocketService {
       reconnectionDelay: 1000,
     });
 
-    this.crashSocket.on('connect', () => {
-      // console.log('✅ Crash socket connected:', this.crashSocket?.id);
-    });
+    this.crashSocket.on('connect', () => {});
 
-    this.crashSocket.on('disconnect', reason => {
-      console.warn('❌ Crash socket disconnected:', reason);
-    });
+    this.crashSocket.on('disconnect', () => {});
 
-    this.crashSocket.on('connect_error', error => {
-      console.error('❌ Crash socket connection error:', error);
-    });
+    this.crashSocket.on('connect_error', () => {});
 
     return this.crashSocket;
   }

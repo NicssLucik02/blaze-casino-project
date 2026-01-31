@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { socketService } from '@/services/socket.service';
 import { tokenStorage } from '@/services/token.service';
-import { crashApiService } from '@/services/crash-api.service';
+import { crashApiService } from '@/services/crash/crash-api.service';
 import { useCrashStore } from '@/store/useCrashStore';
 import { useQueryClient } from '@tanstack/react-query';
 import { QUERY_KEYS } from '@/config/constants';
@@ -18,7 +18,6 @@ export function useCrashWebSocket() {
   useEffect(() => {
     const token = tokenStorage.getAccessToken();
     if (!token) {
-      console.warn('⚠️ No access token');
       return;
     }
 
@@ -63,6 +62,8 @@ export function useCrashWebSocket() {
             serverSeedHash: data.serverSeed,
             myBet: undefined,
           } as CrashCurrentGameResponse);
+
+          useCrashStore.getState().setCurrentBetAutoCashout(false);
 
           queryClient.invalidateQueries({ queryKey: QUERY_KEYS.USER });
           queryClient.invalidateQueries({

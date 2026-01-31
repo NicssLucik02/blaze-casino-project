@@ -7,9 +7,9 @@ import {
   type CrashCurrentGameResponse,
   type HistoryQueryParams,
 } from '@/types/crashTypes';
-import { CrashQueryKeys } from '@/services/crash-query.service';
+import { CrashQueryKeys } from '@/services/crash/crash-query.service';
 import { tokenStorage } from '@/services/token.service';
-import { crashApiService } from '@/services/crash-api.service';
+import { crashApiService } from '@/services/crash/crash-api.service';
 import { QUERY_KEYS } from '@/config/constants';
 
 export function useCrash(options?: {

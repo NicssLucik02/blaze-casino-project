@@ -1,19 +1,18 @@
-import { CrashBetHistoryItem } from '@/types/crashTypes';
 import styles from './gameHistory.module.scss';
 import { TableConfig } from '@/types/tableTypes';
 import { LoaderCircle } from 'lucide-react';
 
-type GameHistoryProps = {
-  historyData?: CrashBetHistoryItem[];
-  config: TableConfig<CrashBetHistoryItem>;
+type GameHistoryProps<T> = {
+  historyData?: T[];
+  config: TableConfig<T>;
   isLoading?: boolean;
 };
 
-export const GameHistory: React.FC<GameHistoryProps> = ({
+export const GameHistory = <T,>({
   historyData,
   config,
   isLoading,
-}) => {
+}: GameHistoryProps<T>) => {
   return (
     <div className={styles['gameHistory']}>
       <h1 className={styles['gameHistoryTitle']}>Game History</h1>

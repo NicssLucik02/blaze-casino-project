@@ -9,6 +9,9 @@ export interface LastCashout {
 
 interface CrashStore {
   gameState: CrashCurrentGameResponse | null;
+  lastCashout: LastCashout | null;
+  currentBetAutoCashout: boolean;
+
   setGameState: (
     state:
       | CrashCurrentGameResponse
@@ -18,8 +21,8 @@ interface CrashStore {
         ) => CrashCurrentGameResponse | null)
   ) => void;
 
-  lastCashout: LastCashout | null;
   setLastCashout: (data: LastCashout | null) => void;
+  setCurrentBetAutoCashout: (enabled: boolean) => void;
 
   betAmount: number;
   displayValue: string;
@@ -43,6 +46,7 @@ interface CrashStore {
 export const useCrashStore = create<CrashStore>((set, get) => ({
   gameState: null,
   lastCashout: null,
+  currentBetAutoCashout: false,
   betAmount: 10,
   displayValue: '10.00',
   autoCashoutEnabled: false,
@@ -56,6 +60,7 @@ export const useCrashStore = create<CrashStore>((set, get) => ({
   },
 
   setLastCashout: data => set({ lastCashout: data }),
+  setCurrentBetAutoCashout: enabled => set({ currentBetAutoCashout: enabled }),
 
   setBetAmount: amount => set({ betAmount: amount }),
   setDisplayValue: value => set({ displayValue: value }),
@@ -98,6 +103,7 @@ export const useCrashStore = create<CrashStore>((set, get) => ({
       betAmount: 10,
       displayValue: '10.00',
       autoCashoutEnabled: false,
+      currentBetAutoCashout: false,
       autoCashoutValue: 0,
       autoCashoutDisplay: '',
       lastCashout: null,

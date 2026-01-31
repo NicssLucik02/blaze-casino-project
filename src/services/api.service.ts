@@ -1,4 +1,4 @@
-import { API_CONFIG, LOGGER_CONFIG } from '@/config/constants';
+import { API_CONFIG } from '@/config/constants';
 import { tokenStorage } from './token.service';
 
 class ApiService {
@@ -8,12 +8,6 @@ class ApiService {
 
   constructor(baseURL: string) {
     this.baseURL = baseURL;
-  }
-
-  private logError(message: string, error: unknown): void {
-    if (LOGGER_CONFIG.ENABLED) {
-      console.error(message, error);
-    }
   }
 
   private getAuthHeaders(token?: string): HeadersInit {
@@ -85,8 +79,6 @@ class ApiService {
       const response = await fetch(url, config);
 
       if (response.status === 401) {
-        console.warn('🔑 Access token expired, attempting refresh...');
-
         if (this.isRefreshing) {
           return new Promise((resolve, reject) => {
             this.onAccessTokenRefreshed(newToken => {
@@ -106,9 +98,9 @@ class ApiService {
           this.notifySubscribers(newAccessToken);
 
           return this.request<T>(endpoint, options, newAccessToken);
-        } catch (refreshError) {
+        } catch (error) {
           this.isRefreshing = false;
-          this.logError('Failed to refresh token:', refreshError);
+          console.error('Failed to refresh token:', error);
           throw new Error('Session expired. Please login again.');
         }
       }
@@ -122,7 +114,6 @@ class ApiService {
 
       return response.json();
     } catch (error) {
-      this.logError('API Error:', error);
       throw error;
     }
   }
